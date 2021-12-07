@@ -31,16 +31,23 @@ smtpAuth = "none"
 sender_email = "<sender-mail>"
 receiver_email =emails
 message = """\
+MIME-Version: 1.0
+Content-type: text/html
 Subject: <Subject>
 
-Summary of API Test Report:
-{totassert} : {total_assert}
+<h3 style="color:blue">Testing is completed. The Reports Are Ready:</h3>
+
+<h4 style="color:red">API Test Report</h4>
+<h5>Summary of API Test Report:</h5> 
+{totassert} : {total_assert} <br>
 {failedtest} : {total_failing}
 
-Please Find the Detailed Report Below:
+<br><br>
+Please Find Detailed Report Below:
+<br>
 <gitlab pages url>
 
-UI Test Report
+<h4 style="color:red">UI Test Report</h4>
 <gitlab pages url>
 
 """.format(totassert=totassert,total_assert=total_assert, failedtest=failedtest,total_failing=total_failing)
